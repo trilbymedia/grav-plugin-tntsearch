@@ -1,3 +1,9 @@
+# v3.4.10
+## 11/29/2026
+
+1. [](#new)
+    * The search box placeholder is translatable, and there is a Spanish translation (thanks @ZapicoFormacion) [#150](https://github.com/trilbymedia/grav-plugin-tntsearch/issues/150)
+
 # v3.4.9
 ## 10/26/2026
 

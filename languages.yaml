@@ -4,6 +4,7 @@ en:
     FOUND_IN: "in <span>%s</span>"
     POWERED_BY: "Powered by %s"
     SEARCH_BUTTON: "Search"
+    SEARCH_PLACEHOLDER: "Search..."
     SUBMIT_TO_SEARCH_PAGE: "Go to Search Page on Enter"
     SUBMIT_TO_SEARCH_PAGE_HELP: "In search boxes outside the search page (such as a sidebar dropdown), pressing Enter or the search button opens the full results on the Search Page Route, and a search button is added to the box. Themes can also turn this on for a single box with `submit_to_search_page: true`."
 de:
@@ -21,3 +22,10 @@ fr:
     FOUND_RESULTS: "Résultats trouvés: %s"
     FOUND_IN: "(<span>%s</span>)"
     POWERED_BY: "Par %s"
+es:
+  PLUGIN_TNTSEARCH:
+    FOUND_RESULTS: "Resultados encontrados: %s"
+    FOUND_IN: "(<span>%s</span>)"
+    POWERED_BY: "Con la tecnología de %s"
+    SEARCH_BUTTON: "Buscar"
+    SEARCH_PLACEHOLDER: "Buscar..."
