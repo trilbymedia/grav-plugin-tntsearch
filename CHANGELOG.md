@@ -1,5 +1,5 @@
 # v3.4.10
-## 11/29/2026
+## 11/30/2026
 
 1. [](#new)
     * New Ignore Accents option: after a reindex, a search for cafe finds café and solo finds sólo [#54](https://github.com/trilbymedia/grav-plugin-tntsearch/issues/54) [#106](https://github.com/trilbymedia/grav-plugin-tntsearch/issues/106) [#127](https://github.com/trilbymedia/grav-plugin-tntsearch/issues/127)
