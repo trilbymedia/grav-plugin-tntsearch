@@ -177,7 +177,8 @@ class TNTSearchPlugin extends Plugin
         $content = $gtnt->getCleanContent($page);
         $title = $page->title();
 
-        $relevant = $gtnt->tnt->snippet($query, $content, $options['snippet']);
+        $highlighter = $gtnt->highlighter();
+        $relevant = $highlighter->extractRelevant($query, $content, $options['snippet']);
 
         if (strlen($relevant) <= 6) {
             $relevant = substr($content, 0, $options['snippet']);
@@ -185,8 +186,8 @@ class TNTSearchPlugin extends Plugin
 
         $fields->hits[] = [
             'link' => $page->route(),
-            'title' =>  $gtnt->tnt->highlight($title, $query, 'em', ['wholeWord' => false]),
-            'content' =>  $gtnt->tnt->highlight($relevant, $query, 'em', ['wholeWord' => false]),
+            'title' =>  $highlighter->highlight($title, $query, 'em', ['wholeWord' => false]),
+            'content' =>  $highlighter->highlight($relevant, $query, 'em', ['wholeWord' => false]),
         ];
     }
 

@@ -15,6 +15,7 @@ use Grav\Common\Flex\Types\Pages\PageObject;
 use RocketTheme\Toolbox\Event\Event;
 use RocketTheme\Toolbox\ResourceLocator\UniformResourceLocator;
 use TeamTNT\TNTSearch\Exceptions\IndexNotFoundException;
+use TeamTNT\TNTSearch\Support\Highlighter;
 use TeamTNT\TNTSearch\TNTSearch;
 
 class GravTNTSearch
@@ -46,6 +47,7 @@ class GravTNTSearch
         $fuzzy = $config->get('plugins.tntsearch.fuzzy', false);
         $distance = $config->get('plugins.tntsearch.distance', 2);
         $stemmer = $config->get('plugins.tntsearch.stemmer', 'no');
+        $ignore_accents = $config->get('plugins.tntsearch.ignore_accented_characters', false);
         $limit = $config->get('plugins.tntsearch.limit', 20);
         $snippet = $config->get('plugins.tntsearch.snippet', 300);
         $data_path = $locator->findResource('user://data', true) . '/tntsearch';
@@ -70,6 +72,7 @@ class GravTNTSearch
             'fuzzy' => $fuzzy,
             'distance' => $distance,
             'stemmer' => $stemmer,
+            'ignore_accented_characters' => $ignore_accents,
             'limit' => $limit,
             'as_you_type' => true,
             'snippet' => $snippet,
@@ -120,13 +123,15 @@ class GravTNTSearch
             }
         }
 
+        // An index built with accents folded away is searched with the query folded the same way
+        $terms = $this->tnt->tokenizer instanceof FoldingTokenizer ? FoldingTokenizer::fold($query) : $query;
 
         switch ($type) {
             case 'basic':
-                $results = $this->tnt->search($query, $limit);
+                $results = $this->tnt->search($terms, $limit);
                 break;
             case 'boolean':
-                $results = $this->tnt->searchBoolean($query, $limit);
+                $results = $this->tnt->searchBoolean($terms, $limit);
                 break;
             case 'default':
             case 'auto':
@@ -139,7 +144,7 @@ class GravTNTSearch
                     }
                 }
 
-                $results = $this->tnt->{$guess}($query, $limit);
+                $results = $this->tnt->{$guess}($terms, $limit);
         }
 
         return $this->processResults($results, $query);
@@ -249,7 +254,24 @@ class GravTNTSearch
             $indexer->setLanguage($this->options['stemmer']);
         }
 
+        // Recorded in the index, so searches and page updates fold the same way until the next reindex
+        if (!empty($this->options['ignore_accented_characters'])) {
+            $indexer->setTokenizer(new FoldingTokenizer());
+        }
+
         $indexer->run();
+    }
+
+    /**
+     * The highlighter for search results, matching how the selected index was built.
+     *
+     * @return Highlighter
+     */
+    public function highlighter()
+    {
+        $tokenizer = $this->tnt->tokenizer;
+
+        return $tokenizer instanceof FoldingTokenizer ? new FoldingHighlighter($tokenizer) : new Highlighter($tokenizer);
     }
 
     /**

@@ -10,6 +10,7 @@ fuzzy: false
 distance: 2
 phrases: true
 stemmer: default
+ignore_accented_characters: false
 display_route: true
 display_hits: true
 display_time: true

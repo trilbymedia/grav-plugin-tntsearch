@@ -1,7 +1,7 @@
 name: TNT Search
 type: plugin
 slug: tntsearch
-version: 3.4.9
+version: 3.4.10
 testing: false
 description: Powerful indexed-based full text search engine powered by TNTSearch
 icon: binoculars
@@ -196,6 +196,18 @@ form:
         portuguese: Portuguese
         russian: Russian
         ukrainian: Ukrainian
+
+    ignore_accented_characters:
+      type: toggle
+      label: PLUGIN_TNTSEARCH.IGNORE_ACCENTED_CHARACTERS
+      help: PLUGIN_TNTSEARCH.IGNORE_ACCENTED_CHARACTERS_HELP
+      highlight: 0
+      default: 0
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
 
     display_route:
       type: toggle
