@@ -7,6 +7,8 @@ en:
     SEARCH_PLACEHOLDER: "Search..."
     SUBMIT_TO_SEARCH_PAGE: "Go to Search Page on Enter"
     SUBMIT_TO_SEARCH_PAGE_HELP: "In search boxes outside the search page (such as a sidebar dropdown), pressing Enter or the search button opens the full results on the Search Page Route, and a search button is added to the box. Themes can also turn this on for a single box with `submit_to_search_page: true`."
+    IGNORE_ACCENTED_CHARACTERS: "Ignore Accents"
+    IGNORE_ACCENTED_CHARACTERS_HELP: "Find words whatever their accents, so a search for cafe finds café, and nino finds niño. Takes effect after you reindex."
 de:
   PLUGIN_TNTSEARCH:
     FOUND_RESULTS: "Es wurden %s Resultate gefunden"

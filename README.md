@@ -71,6 +71,7 @@ fuzzy: false
 distance: 2
 phrases: true
 stemmer: 'no'
+ignore_accented_characters: false
 display_route: true
 display_hits: true
 display_time: true
@@ -117,6 +118,7 @@ The configuration options are as follows:
   * `portuguese` - Portuguese language
   * `russian` - Russian language
   * `ukrainian` - Ukrainian language
+* `ignore_accented_characters` - find words whatever their accents, so `cafe` finds `café` and `nino` finds `niño`. Accents are folded when the index is built, so reindex after changing this
 * `display_route` - display the route in the search results
 * `display_hits` - display the number of hits in the search results
 * `display_time` - display the execution time in the search results

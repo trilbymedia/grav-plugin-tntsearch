@@ -197,6 +197,18 @@ form:
         russian: Russian
         ukrainian: Ukrainian
 
+    ignore_accented_characters:
+      type: toggle
+      label: PLUGIN_TNTSEARCH.IGNORE_ACCENTED_CHARACTERS
+      help: PLUGIN_TNTSEARCH.IGNORE_ACCENTED_CHARACTERS_HELP
+      highlight: 0
+      default: 0
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+
     display_route:
       type: toggle
       label: Display Route
