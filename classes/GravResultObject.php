@@ -19,11 +19,16 @@ class GravResultObject
     }
 
     /**
+     * The next row, or false once every row has been read, as PDOStatement::fetch()
+     * does. TNTIndexer reads until it gets a falsy row, so the read past the
+     * last item must not raise an "Undefined array key" warning: Grav 2 turns
+     * warnings into exceptions, which failed every page move with a 500.
+     *
      * @param array $options
-     * @return array
+     * @return array|false
      */
     public function fetch($options)
     {
-        return $this->items[$this->counter++];
+        return $this->items[$this->counter++] ?? false;
     }
 }

@@ -1,3 +1,9 @@
+# v3.4.11
+## 12/01/2026
+
+1. [](#bugfix)
+    * Renaming or moving a page in Admin2 no longer fails with a 500 and leaves the editor on the old route: the reindex a move runs read one row past the end of the page list, a warning Grav 2 turns into an error [getgrav/grav#4434](https://github.com/getgrav/grav/issues/4434)
+
 # v3.4.10
 ## 11/30/2026
 
