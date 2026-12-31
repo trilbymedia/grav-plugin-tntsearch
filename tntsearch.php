@@ -227,7 +227,9 @@ class TNTSearchPlugin extends Plugin
             }
         }
 
-        $this->query = (string)($uri->param('q', null) ?: $uri->query('q') ?: '');
+        // `?q[]=foo` arrives as an array, which is no search
+        $query = $uri->param('q', null) ?: $uri->query('q');
+        $this->query = is_string($query) ? $query : '';
 
         if ($this->query) {
             $snippet = $this->getFormValue('sl');

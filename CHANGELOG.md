@@ -1,3 +1,9 @@
+# v3.4.12
+## 12/31/2026
+
+1. [](#bugfix)
+    * An address with `q` sent as an array (`?q[]=foo`), as security scanners do, no longer fails with a 500 on every page; it counts as an empty search [#151](https://github.com/trilbymedia/grav-plugin-tntsearch/issues/151)
+
 # v3.4.11
 ## 12/01/2026
 
